@@ -24,8 +24,8 @@ If you also use `--spring.profile.actives=dev`, the H2 console will be exposed a
 ### Tooling version ?
 Java 17 recommended, should run on Java 8
 Maven 3.8.6
-Node server (for development): v22.21.1
-Npm version: 10.9.4
+Node server (for development): v24.24.0
+Npm version: 11.21.3 (npm 10 would silently ignore the cooldown set in gegerator-client/.npmrc)
 Browser : ES2022
 
 ### Known bugs

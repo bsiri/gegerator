@@ -13,8 +13,8 @@
     <description>Le client web gegerator</description>
 
     <properties>
-      <node.version>v22.21.1</node.version>
-      <npm.version>10.9.4</npm.version>
+      <node.version>v24.24.0</node.version>
+      <npm.version>11.21.3</npm.version>
     </properties>
 
     <build>
