@@ -12,7 +12,8 @@ import { PlannedMovieSession, MovieSession } from 'src/app/models/session.model'
 import { OtherActivity } from 'src/app/models/activity.model'
 import { Theaters, Days, Day, Theater } from 'src/app/models/referential.data'
 import { Time } from 'src/app/models/time.model'
-import { defaultSession, defaultActivity, sessionBuilder, someSession } from 'src/_testhelpers/factories'
+import { Durations } from 'src/app/models/time.utils'
+import { defaultMovie, defaultSession, defaultActivity, sessionBuilder, someSession } from 'src/_testhelpers/factories'
 import { FestivalRoadmap, RoadmapAuthor } from 'src/app/models/roadmap.model'
 import { SESSION_DAY_BOUNDARIES } from '../session-day-boundaries.model'
 import { of, Subject } from 'rxjs'
@@ -655,6 +656,74 @@ describe('SessionSectionComponent — UI', () => {
 
         const expectedOrder = [session3, session1, session2] // sorted by startTime
         expect(renderedSessions).toEqual(expectedOrder)
+    })
+
+    describe('should move and resize an item already displayed when its times change', () => {
+        /*
+          Goal: verify that editing an event moves and resizes it in its swimlane, without reloading the page.
+
+          Note: the @for loops track the items by id, so Angular reuses the component of an
+          event that was edited, instead of creating a new one.
+
+          Synopsis:
+          - given: an event displayed in a swimlane
+          - when: it is replaced in the store by an updated version (same id)
+          - then: the same component is now rendered at the new position, with the new height
+        */
+        const day = Days.FRIDAY
+        const theater = Theaters.CASINO
+        const movie = defaultMovie({ duration: Durations.fromString('1h30') })
+        const session = defaultSession({ id: 1, day, theater, movie, startTime: new Time(10, 0) })
+        const activity = defaultActivity({ id: 1, day, startTime: new Time(12, 0), endTime: new Time(13, 0) })
+
+        const $sessions = signal<PlannedMovieSession[]>([])
+        const $activities = signal<OtherActivity[]>([])
+
+        const getItem = (column: string) =>
+            fixture.nativeElement.querySelector(`.testid-sc-sw-${day.key}-${column} .swimlane-item`) as HTMLElement
+
+        const expectRenderedAt = (item: HTMLElement, start: Time, end: Time) => {
+            expect(item.style.top).toBe(`${SESSION_DAY_BOUNDARIES.offsetFromDayStartInPixel(start)}px`)
+            expect(item.style.height).toBe(`${SESSION_DAY_BOUNDARIES.timeDifferenceInPixel(start, end)}px`)
+        }
+
+        beforeEach(async () => {
+            $sessions.set([session])
+            $activities.set([activity])
+            mockStore.selectSignal = (selector: any) =>
+                (selector === selectPlannedMovieSessions) ? $sessions : $activities
+
+            fixture = TestBed.createComponent(SessionSectionComponent)
+            await fixture.whenStable()
+        })
+
+        it('when the start time of a session changes', async () => {
+            const item = getItem(theater.key)
+            expectRenderedAt(item, new Time(10, 0), new Time(11, 30))
+
+            $sessions.set([session.copy({ startTime: new Time(15, 0) })])
+            await fixture.whenStable()
+
+            expect(getItem(theater.key)).toBe(item)
+            expectRenderedAt(item, new Time(15, 0), new Time(16, 30))
+        })
+
+        it('when the duration of the movie changes', async () => {
+            const longer = movie.copy({ duration: Durations.fromString('2h30') })
+            $sessions.set([session.copy({ movie: longer })])
+            await fixture.whenStable()
+
+            expectRenderedAt(getItem(theater.key), new Time(10, 0), new Time(12, 30))
+        })
+
+        it('when the start and end times of an activity change', async () => {
+            expectRenderedAt(getItem('act'), new Time(12, 0), new Time(13, 0))
+
+            $activities.set([activity.copy({ startTime: new Time(18, 0), endTime: new Time(20, 0) })])
+            await fixture.whenStable()
+
+            expectRenderedAt(getItem('act'), new Time(18, 0), new Time(20, 0))
+        })
     })
 
 })

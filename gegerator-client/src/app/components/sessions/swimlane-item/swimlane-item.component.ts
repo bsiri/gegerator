@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { ContextMenuRecipient } from 'src/app/directives/context-menu.directive';
 import { PlannableEvent } from 'src/app/models/plannable.model';
 import { SESSION_DAY_BOUNDARIES } from '../session-day-boundaries.model';
@@ -38,7 +38,7 @@ export type SwItemBorderRendering = "disabled" | "normal" | "salient" | "outstan
     styleUrls: ['./swimlane-item.component.scss'],
     imports: [NgClass, NgStyle, MatButton, MatIcon, TimePipe]
 })
-export class SwimlaneItemComponent implements OnInit, ContextMenuRecipient{
+export class SwimlaneItemComponent implements ContextMenuRecipient{
 
   @ViewChild('_container') private _container!: ElementRef
 
@@ -83,11 +83,20 @@ export class SwimlaneItemComponent implements OnInit, ContextMenuRecipient{
   @Output() requestContextMenu = new EventEmitter()
 
   /**
-   * Computed properties, used to determine the final
-   * rendering (see ngOnInit)
+   * Computed properties, used to determine the final rendering.
+   *
+   * They must be computed from the current item each time, and not once and for all
+   * in ngOnInit: when an event is edited this component is reused with a new item
+   * (see 'track session.id' in the template of SessionSectionComponent).
    */
-  heightInPixel = '0px'
-  topPosInPixel = '0px'
+  get heightInPixel(): string{
+    const {startTime, endTime} = this.item
+    return `${SESSION_DAY_BOUNDARIES.timeDifferenceInPixel(startTime, endTime)}px`
+  }
+
+  get topPosInPixel(): string{
+    return `${SESSION_DAY_BOUNDARIES.offsetFromDayStartInPixel(this.item.startTime)}px`
+  }
 
   extraClasses(): string[]{
     return [
@@ -98,25 +107,6 @@ export class SwimlaneItemComponent implements OnInit, ContextMenuRecipient{
 
   public get location(): DOMRect {
     return this._container.nativeElement.getBoundingClientRect()
-  }
-
-
-  ngOnInit(): void {
-    /*
-    Must wait for 'item' to be available before computing dimensions.
-    Here it is tricky, because the parent views (PlannedMovieSessionComponent or OtherActivityComponent)
-    themselves not have this object available when the SwimlaneItemComponent is instanciated.
-
-    So here we just skip and and wait until the parent view can pass an actual intance along.
-    It's dirty but simple. For other solutions, see : 
-    https://stackoverflow.com/questions/41389124/angular-2-how-to-make-child-component-wait-for-async-data-to-be-ready
-    */
-    if (! this.item){
-      return
-    }
-    const {startTime, endTime} = this.item
-    this.heightInPixel = ''+SESSION_DAY_BOUNDARIES.timeDifferenceInPixel(startTime, endTime)+'px' 
-    this.topPosInPixel = ''+SESSION_DAY_BOUNDARIES.offsetFromDayStartInPixel(startTime)+'px' 
   }
 
 
