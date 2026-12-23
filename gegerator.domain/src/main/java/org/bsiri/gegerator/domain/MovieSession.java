@@ -18,7 +18,7 @@ public record MovieSession(
     // manager complex grapes of entities.
     Long movieId,
     Theater theater,
-    @Column("day_name") DayOfWeek day,
+    @Column("DAY_NAME") DayOfWeek day,
     LocalTime startTime,
     EventRating rating
 ) implements RatableEvent, PlannableEvent {

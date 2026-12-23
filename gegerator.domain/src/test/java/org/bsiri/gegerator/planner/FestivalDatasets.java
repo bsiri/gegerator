@@ -1,7 +1,7 @@
 package org.bsiri.gegerator.planner;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.bsiri.gegerator.domain.Theater;
 
 import java.io.IOException;
@@ -61,10 +61,10 @@ public class FestivalDatasets {
         JsonNode wizconf = root.get("wizardConfiguration");
         double bias = wizconf.get("movieVsTheaterBias").asDouble();
         Map<Theater, Integer> theaterScores = new EnumMap<>(Theater.class);
-        theaterScores.put(Theater.ESPACE_LAC, RATING_SCORES.get(wizconf.get("espaceLacRating").asText()));
-        theaterScores.put(Theater.CASINO, RATING_SCORES.get(wizconf.get("casinoRating").asText()));
-        theaterScores.put(Theater.PARADISO, RATING_SCORES.get(wizconf.get("paradisoRating").asText()));
-        theaterScores.put(Theater.MCL, RATING_SCORES.get(wizconf.get("mclRating").asText()));
+        theaterScores.put(Theater.ESPACE_LAC, RATING_SCORES.get(wizconf.get("espaceLacRating").asString()));
+        theaterScores.put(Theater.CASINO, RATING_SCORES.get(wizconf.get("casinoRating").asString()));
+        theaterScores.put(Theater.PARADISO, RATING_SCORES.get(wizconf.get("paradisoRating").asString()));
+        theaterScores.put(Theater.MCL, RATING_SCORES.get(wizconf.get("mclRating").asString()));
 
         Map<Long, JsonNode> moviesById = new HashMap<>();
         root.get("movies").forEach(movie -> moviesById.put(movie.get("id").asLong(), movie));
@@ -72,34 +72,34 @@ public class FestivalDatasets {
         List<PlannerEvent> events = new ArrayList<>();
         for (JsonNode session : root.get("sessions")) {
             JsonNode movie = moviesById.get(session.get("movieId").asLong());
-            Theater theater = Theater.valueOf(session.get("theater").asText());
-            LocalTime startTime = LocalTime.parse(session.get("startTime").asText());
+            Theater theater = Theater.valueOf(session.get("theater").asString());
+            LocalTime startTime = LocalTime.parse(session.get("startTime").asString());
             events.add(new PlannerEvent(
                     null,
-                    String.format("%s - %s - %s - %s", session.get("day").asText(), startTime, theater, movie.get("title").asText()),
+                    String.format("%s - %s - %s - %s", session.get("day").asString(), startTime, theater, movie.get("title").asString()),
                     sessionScore(
                             bias,
-                            RATING_SCORES.get(movie.get("rating").asText()),
+                            RATING_SCORES.get(movie.get("rating").asString()),
                             theaterScores.get(theater),
-                            EVENT_RATING_SCORES.get(session.get("rating").asText())),
+                            EVENT_RATING_SCORES.get(session.get("rating").asString())),
                     movie.get("id").asLong(),
                     theater,
-                    DayOfWeek.valueOf(session.get("day").asText()),
+                    DayOfWeek.valueOf(session.get("day").asString()),
                     startTime,
-                    startTime.plus(Duration.parse(movie.get("duration").asText()))
+                    startTime.plus(Duration.parse(movie.get("duration").asString()))
             ));
         }
         for (JsonNode activity : root.get("activities")) {
-            LocalTime startTime = LocalTime.parse(activity.get("startTime").asText());
+            LocalTime startTime = LocalTime.parse(activity.get("startTime").asString());
             events.add(new PlannerEvent(
                     null,
-                    String.format("%s - %s - %s", activity.get("day").asText(), startTime, activity.get("description").asText()),
-                    EVENT_RATING_SCORES.get(activity.get("rating").asText()),
+                    String.format("%s - %s - %s", activity.get("day").asString(), startTime, activity.get("description").asString()),
+                    EVENT_RATING_SCORES.get(activity.get("rating").asString()),
                     -activity.get("id").asLong(),
                     null,
-                    DayOfWeek.valueOf(activity.get("day").asText()),
+                    DayOfWeek.valueOf(activity.get("day").asString()),
                     startTime,
-                    LocalTime.parse(activity.get("endTime").asText())
+                    LocalTime.parse(activity.get("endTime").asString())
             ));
         }
         return events;

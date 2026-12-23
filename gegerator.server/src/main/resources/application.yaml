@@ -11,6 +11,13 @@ spring:
       # land). Hence, we redefine the static assets location:
       static-locations: classpath:/static/browser/
 
+  # Write the JSON fields in the order they are declared in the classes.
+  # Jackson 3 sorts them alphabetically by default, which makes the exported
+  # grids hard to compare with the older ones.
+  jackson:
+    mapper:
+      sort-properties-alphabetically: false
+
 
   # Do not set base-path: it breaks requests to static assets (the client expects
   # them to be at the base path '/')

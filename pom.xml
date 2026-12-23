@@ -4,7 +4,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.9</version>
+        <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -24,7 +24,6 @@
         <enforcerplugin.version>3.6.2</enforcerplugin.version>
         <jarplugin.version>3.5.0</jarplugin.version>
         <frontendplugin.version>2.0.0</frontendplugin.version>
-        <surefireplugin.version>3.0.0-M5</surefireplugin.version>
     </properties>
 
     <modules>
@@ -41,11 +40,6 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-jar-plugin</artifactId>
                     <version>${jarplugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-surefire-plugin</artifactId>
-                    <version>${surefireplugin.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>

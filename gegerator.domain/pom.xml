@@ -45,14 +45,7 @@
 
         <dependency>
             <!-- importing jackson to read the json dataset, test scope ony -->
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-core</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <!-- importing jackson to read the json dataset, test scope ony -->
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <scope>test</scope>
         </dependency>

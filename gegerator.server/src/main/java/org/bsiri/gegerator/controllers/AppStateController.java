@@ -1,6 +1,6 @@
 package org.bsiri.gegerator.controllers;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.bsiri.gegerator.config.AppState;
 import org.bsiri.gegerator.services.AppStateService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,14 +92,8 @@ public class AppStateController {
 
     // ************ internal boilerplate *****************
 
-    // method necessary to wrap the checked exception as an unchecked one
     private AppState readAppState(InputStream stream){
-        try{
-            return objectMapper.readValue(stream, AppState.class);
-        }
-        catch(IOException ex){
-            throw new RuntimeException(ex);
-        }
+        return objectMapper.readValue(stream, AppState.class);
     }
 
     private void connect(PipedOutputStream out, PipedInputStream in){
@@ -112,14 +106,9 @@ public class AppStateController {
     }
 
     private void serializeToStream(AppState appState, PipedOutputStream out){
-        try{
-            objectMapper
-                    .writerWithDefaultPrettyPrinter()
-                    .writeValue(out, appState);
-        }
-        catch (IOException ex){
-            throw new RuntimeException(ex);
-        }
+        objectMapper
+                .writerWithDefaultPrettyPrinter()
+                .writeValue(out, appState);
     }
 
     private void closeOnError(Throwable sourceEx, Closeable... closeables) throws RuntimeException{

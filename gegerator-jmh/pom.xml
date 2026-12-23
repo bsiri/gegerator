@@ -55,9 +55,9 @@ questions.
 
         <!-- required by the test jar of gegerator.domain, to read the sample grids -->
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.19.4</version>
+            <version>3.1.9</version>
         </dependency>
 
         <!-- gegerator dependencies -->

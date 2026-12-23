@@ -1,6 +1,6 @@
 insert into movie(id, title, duration, rating) values
-    (1, 'Decapitron', 'PT1H36M', 'HIGH'),
-    (2, 'Fortress', 'PT1H35M', 'DEFAULT');
+    (1, 'Decapitron', INTERVAL '96' MINUTE, 'HIGH'),
+    (2, 'Fortress', INTERVAL '95' MINUTE, 'DEFAULT');
 
 
 insert into movie_session(id, movie_id, theater, day_name, start_time, rating) values

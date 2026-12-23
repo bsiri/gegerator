@@ -2,10 +2,10 @@
 -- SQL entries that corresponds to testinfra.TestBeans
 
 insert into movie(id, title, duration, rating) values
-    (1, 'Decapitron', 'PT1H36M', 'DEFAULT'),
-    (2, 'Tremors', 'PT1H36M', 'HIGH'),
-    (3, 'Halloween', 'PT1H31M', 'HIGHEST'),
-    (4, 'The Mist', 'PT2H6M', 'DEFAULT'); -- Note : that one is not planned in a session
+    (1, 'Decapitron', INTERVAL '96' MINUTE, 'DEFAULT'),
+    (2, 'Tremors', INTERVAL '96' MINUTE, 'HIGH'),
+    (3, 'Halloween', INTERVAL '91' MINUTE, 'HIGHEST'),
+    (4, 'The Mist', INTERVAL '126' MINUTE, 'DEFAULT'); -- Note : that one is not planned in a session
 
 
 insert into movie_session(id, movie_id, theater, day_name, start_time, rating) values

@@ -12,7 +12,7 @@ import java.util.Objects;
  */
 public record OtherActivity(
     @Id Long id,
-    @Column("day_name") DayOfWeek day,
+    @Column("DAY_NAME") DayOfWeek day,
     LocalTime startTime,
     LocalTime endTime,
     String description,

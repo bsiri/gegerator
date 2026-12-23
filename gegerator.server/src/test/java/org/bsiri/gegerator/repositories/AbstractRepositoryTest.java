@@ -1,7 +1,7 @@
 package org.bsiri.gegerator.repositories;
 
 import org.bsiri.gegerator.testinfra.SqlDatasetTestExecutionListener;
-import org.springframework.boot.test.autoconfigure.data.r2dbc.DataR2dbcTest;
+import org.springframework.boot.data.r2dbc.test.autoconfigure.DataR2dbcTest;
 import org.springframework.test.context.TestExecutionListeners;
 
 /*
