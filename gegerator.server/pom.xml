@@ -18,6 +18,13 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webflux</artifactId>
+			<exclusions>
+				<!-- native libraries for HTTP/3, unused here (12 MB), see HELP.md -->
+				<exclusion>
+					<groupId>io.netty</groupId>
+					<artifactId>netty-codec-native-quic</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 
 		<!-- =====================
