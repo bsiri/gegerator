@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitest/config'
-import tsconfigPaths from 'vite-tsconfig-paths'
 
 export default defineConfig({
-  plugins: [tsconfigPaths()],
+  // resolve the 'src/...' imports from tsconfig.json when running vitest directly
+  resolve: { tsconfigPaths: true },
   test: {
     // load this file before running tests to provide Angular JIT compiler
     setupFiles: ['./src/test-setup.ts'],

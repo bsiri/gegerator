@@ -16,7 +16,6 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^22.3.3",
     "@angular/cdk": "^22.3.3",
     "@angular/common": "^22.3.3",
     "@angular/compiler": "^22.3.3",
@@ -24,30 +23,26 @@
     "@angular/forms": "^22.3.3",
     "@angular/material": "^22.3.3",
     "@angular/platform-browser": "^22.3.3",
-    "@angular/platform-browser-dynamic": "^22.3.3",
     "@angular/router": "^22.3.3",
     "@ngrx/effects": "^22.0.1",
     "@ngrx/operators": "^22.0.1",
     "@ngrx/signals": "^22.0.1",
     "@ngrx/store": "^22.0.1",
-    "iso8601-duration": "^2.0.0",
-    "rxjs": "~7.5.0",
+    "iso8601-duration": "^2.2.0",
+    "rxjs": "~7.8.2",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular-devkit/core": "^22.3.1",
     "@angular/build": "^22.3.1",
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.3",
-    "@types/jasmine": "^5.1.13",
-    "@types/node": "^25.0.3",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
     "angular-eslint": "22.8.0",
-    "eslint": "^9.39.1",
-    "happy-dom": "^20.4.0",
-    "jasmine-core": "^5.13.0",
+    "eslint": "^10.17.0",
+    "happy-dom": "^21.0.4",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.76.0",
-    "vite-tsconfig-paths": "^6.0.3",
-    "vitest": "^4.0.16"
+    "vitest": "^5.1.2"
   }
 }
