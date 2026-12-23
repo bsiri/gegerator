@@ -42,9 +42,9 @@ public class AppStateServiceImplTest extends AbstractDBBasedServiceTest{
 
         service.dumpAppState().as(StepVerifier::create)
                 .assertNext( appState -> {
-                    assertThat(appState.getMovies(), containsInAnyOrder(expected.getMovies()));
-                    assertThat(appState.getSessions(), containsInAnyOrder(expected.getSessions()));
-                    assertThat(appState.getActivities(), containsInAnyOrder(expected.getActivities()));
+                    assertThat(appState.movies(), containsInAnyOrder(expected.movies()));
+                    assertThat(appState.sessions(), containsInAnyOrder(expected.sessions()));
+                    assertThat(appState.activities(), containsInAnyOrder(expected.activities()));
                 }).verifyComplete();
     }
 
@@ -61,9 +61,9 @@ public class AppStateServiceImplTest extends AbstractDBBasedServiceTest{
 
         service.dumpAppState().as(StepVerifier::create)
             .assertNext( appState -> {
-                assertThat(appState.getMovies(), containsInAnyOrder(state.getMovies()));
-                assertThat(appState.getSessions(), containsInAnyOrder(state.getSessions()));
-                assertThat(appState.getActivities(), containsInAnyOrder(state.getActivities()));
+                assertThat(appState.movies(), containsInAnyOrder(state.movies()));
+                assertThat(appState.sessions(), containsInAnyOrder(state.sessions()));
+                assertThat(appState.activities(), containsInAnyOrder(state.activities()));
             }).verifyComplete();
 
         /// /////////////////////////////////////
@@ -88,9 +88,9 @@ public class AppStateServiceImplTest extends AbstractDBBasedServiceTest{
                 .collectMap(RowResult::tableName, RowResult::nextSequenceID);
 
         // collect the max ids from the dataset
-        long maxMovieId = maxId(state.getMovies(),Movie::getId);
-        long maxSessionID = maxId(state.getSessions(), MovieSession::getId);
-        long maxActivityID = maxId(state.getActivities(), OtherActivity::getId);
+        long maxMovieId = maxId(state.movies(),Movie::id);
+        long maxSessionID = maxId(state.sessions(), MovieSession::id);
+        long maxActivityID = maxId(state.activities(), OtherActivity::id);
 
         // now compare the content of the database with these max ids
         tableGenerators.as(StepVerifier::create)

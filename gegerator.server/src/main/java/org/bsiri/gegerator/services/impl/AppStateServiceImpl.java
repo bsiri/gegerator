@@ -77,10 +77,10 @@ public class AppStateServiceImpl implements AppStateService {
             .then(movieService.deleteAll())
 
         // 2. Then insert in sequence
-        .then(confService.setWizardConfiguration(appState.getWizardConfiguration()))
-        .thenMany(insertAll(appState.getMovies()))
-        .thenMany(insertAll(appState.getSessions()))
-        .thenMany(insertAll(appState.getActivities()))
+        .then(confService.setWizardConfiguration(appState.wizardConfiguration()))
+        .thenMany(insertAll(appState.movies()))
+        .thenMany(insertAll(appState.sessions()))
+        .thenMany(insertAll(appState.activities()))
 
         // 3. We also need to reset the ID sequence generator for each table
         .then(resetSequences())

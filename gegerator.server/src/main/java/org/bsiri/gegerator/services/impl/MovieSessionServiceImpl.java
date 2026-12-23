@@ -44,8 +44,8 @@ public class MovieSessionServiceImpl implements MovieSessionService {
     @FireModelChanged(SessionsChangedEvent.class)
     public Mono<MovieSession> save(MovieSession movieSession){
         Mono<Void> rgUniqueMandatory = Mono.empty();
-        if (movieSession.getRating() == EventRating.MANDATORY){
-            rgUniqueMandatory = sessionRepo.resetRatingsForSessionOfMovie(movieSession.getMovieId());
+        if (movieSession.rating() == EventRating.MANDATORY){
+            rgUniqueMandatory = sessionRepo.resetRatingsForSessionOfMovie(movieSession.movieId());
         }
         return rgUniqueMandatory.then(sessionRepo.save(movieSession));
     }

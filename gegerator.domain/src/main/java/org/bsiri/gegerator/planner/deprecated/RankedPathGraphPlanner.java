@@ -1,6 +1,5 @@
 package org.bsiri.gegerator.planner.deprecated;
 
-import lombok.Getter;
 import org.bsiri.gegerator.planner.PlannerEvent;
 import org.bsiri.gegerator.planner.WizardPlanner;
 
@@ -326,7 +325,6 @@ public class RankedPathGraphPlanner implements WizardPlanner {
     private static class Path{
         long allMoviesMask = 0L;
         long allEventsMask = 0L;
-        @Getter
         long overallScore = 0L;
 
         public Path(long allMoviesMask, long allEventsMask, long overallScore) {
@@ -334,6 +332,8 @@ public class RankedPathGraphPlanner implements WizardPlanner {
             this.allEventsMask = allEventsMask;
             this.overallScore = overallScore;
         }
+
+        long getOverallScore(){ return overallScore; }
 
         public Path includeNode(Node node){
             return new Path(

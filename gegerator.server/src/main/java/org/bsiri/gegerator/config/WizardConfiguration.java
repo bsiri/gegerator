@@ -1,7 +1,6 @@
 package org.bsiri.gegerator.config;
 
 
-import lombok.Data;
 import org.bsiri.gegerator.domain.Theater;
 
 /**
@@ -11,7 +10,6 @@ import org.bsiri.gegerator.domain.Theater;
  *
  * These settings are adjustable by the user from the UI.
  */
-@Data
 public class WizardConfiguration {
 
     private TheaterRating espaceLacRating = TheaterRating.DEFAULT;
@@ -29,6 +27,17 @@ public class WizardConfiguration {
      * - 0.5 : Both are of equal importance (this is the default).
      */
     private float movieVsTheaterBias = 0.5f;
+
+    public TheaterRating getEspaceLacRating(){ return espaceLacRating; }
+    public TheaterRating getCasinoRating(){ return casinoRating; }
+    public TheaterRating getParadisoRating(){ return paradisoRating; }
+    public TheaterRating getMclRating(){ return mclRating; }
+    public float getMovieVsTheaterBias(){ return movieVsTheaterBias; }
+
+    public void setEspaceLacRating(TheaterRating espaceLacRating){ this.espaceLacRating = espaceLacRating; }
+    public void setCasinoRating(TheaterRating casinoRating){ this.casinoRating = casinoRating; }
+    public void setParadisoRating(TheaterRating paradisoRating){ this.paradisoRating = paradisoRating; }
+    public void setMclRating(TheaterRating mclRating){ this.mclRating = mclRating; }
 
     public TheaterRating getTheaterRating(Theater theater){
         switch(theater){

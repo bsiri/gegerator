@@ -46,7 +46,7 @@ public class MovieServiceImpl implements MovieService {
         return repo.save(movie)
                 .onErrorMap(
                         DataIntegrityViolationException.class,
-                        ex -> new DuplicateNameException((movie.getTitle()))
+                        ex -> new DuplicateNameException((movie.title()))
                 );
     }
 

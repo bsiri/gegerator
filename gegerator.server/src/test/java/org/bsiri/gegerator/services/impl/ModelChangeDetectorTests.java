@@ -1,6 +1,5 @@
 package org.bsiri.gegerator.services.impl;
 
-import lombok.SneakyThrows;
 import org.bsiri.gegerator.domain.Movie;
 import org.bsiri.gegerator.services.ConfigurationService;
 import org.bsiri.gegerator.services.MovieService;
@@ -133,13 +132,16 @@ public class ModelChangeDetectorTests {
      * hacky way to complete a sink
      * @param sinkName
      */
-    @SneakyThrows
     private void completeSink(String sinkName) {
-        Field sinkField = ModelChangeDetector.class.getDeclaredField("movieEvtFlux");
-        ReflectionUtils.makeAccessible(sinkField);
-        Sinks.Many<?> sink = (Sinks.Many)ReflectionUtils.tryToReadFieldValue(sinkField, changeDetector).get();
-        Method complete = sinkField.getType().getMethod("emitComplete", Sinks.EmitFailureHandler.class);
-        ReflectionUtils.invokeMethod(complete, sink, Sinks.EmitFailureHandler.FAIL_FAST);
+        try {
+            Field sinkField = ModelChangeDetector.class.getDeclaredField("movieEvtFlux");
+            ReflectionUtils.makeAccessible(sinkField);
+            Sinks.Many<?> sink = (Sinks.Many)ReflectionUtils.tryToReadFieldValue(sinkField, changeDetector).get();
+            Method complete = sinkField.getType().getMethod("emitComplete", Sinks.EmitFailureHandler.class);
+            ReflectionUtils.invokeMethod(complete, sink, Sinks.EmitFailureHandler.FAIL_FAST);
+        } catch (Exception ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     //* ********************  *************************

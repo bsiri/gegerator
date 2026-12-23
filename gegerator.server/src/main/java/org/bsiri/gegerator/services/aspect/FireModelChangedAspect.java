@@ -1,6 +1,5 @@
 package org.bsiri.gegerator.services.aspect;
 
-import lombok.SneakyThrows;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.bsiri.gegerator.services.events.ModelChangeEvent;
@@ -66,9 +65,8 @@ public class FireModelChangedAspect {
         bus.publishEvent(event);
     }
 
-    // Sneaky throwing event instanciation because come on, empty constructors on empty POJO can't fail
-    @SneakyThrows
-    private final <E extends ModelChangeEvent> E createEvent(Class<E> eventType){
+    // Never throws in practice: come on, empty constructors on empty POJO can't fail
+    private final <E extends ModelChangeEvent> E createEvent(Class<E> eventType) throws ReflectiveOperationException {
         return eventType.getDeclaredConstructor().newInstance();
     }
 

@@ -1,25 +1,19 @@
 package org.bsiri.gegerator.domain;
 
-import lombok.*;
 import org.springframework.data.annotation.Id;
 
 import java.time.Duration;
+import java.util.Objects;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@RequiredArgsConstructor
-@EqualsAndHashCode(exclude = "id")
-public class Movie implements Identifiable {
+/**
+ * The id is null until the movie is inserted in the database.
+ */
+public record Movie(@Id Long id, String title, Duration duration, MovieRating rating) implements Identifiable {
 
-    @Id
-    private Long id;
-    private @NonNull String title;
-    private @NonNull Duration duration;
-    private @NonNull MovieRating rating;
-
-    private void setId(Long id) {
-        this.id = id;
+    public Movie {
+        Objects.requireNonNull(title, "title");
+        Objects.requireNonNull(duration, "duration");
+        Objects.requireNonNull(rating, "rating");
     }
 
     @Override
@@ -32,9 +26,7 @@ public class Movie implements Identifiable {
     }
 
     public static Movie of(Long id, String title, Duration duration, MovieRating rating){
-        Movie m = new Movie(title, duration, rating);
-        m.setId(id);
-        return m;
+        return new Movie(id, title, duration, rating);
     }
 
 }

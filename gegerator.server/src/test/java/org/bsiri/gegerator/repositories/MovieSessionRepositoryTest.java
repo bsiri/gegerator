@@ -20,7 +20,7 @@ public class MovieSessionRepositoryTest extends AbstractRepositoryTest{
     @Test
     @SqlDataset("datasets/generic-datasets/appstate.sql")
     public void shouldFindByMovieId(){
-        repo.findAllByMovieId(decapitron().getId()).as(StepVerifier::create)
+        repo.findAllByMovieId(decapitron().id()).as(StepVerifier::create)
                 .expectNext(
                     thursdayDecapitron(),
                     saturdayDecapitron()
@@ -34,11 +34,11 @@ public class MovieSessionRepositoryTest extends AbstractRepositoryTest{
     public void shouldResetSessionRatingForTremors(){
         // The Tremor session of Friday used to be mandatory,
         // now it is default.
-        repo.resetRatingsForSessionOfMovie(tremors().getId())
+        repo.resetRatingsForSessionOfMovie(tremors().id())
         // Refetch so we can test our assertion.
-        .then(repo.findById(fridayTremors().getId()))
+        .then(repo.findById(fridayTremors().id()))
         .as(StepVerifier::create)
-        .assertNext(movie -> assertThat(movie.getRating(), equalTo(EventRating.DEFAULT)))
+        .assertNext(movie -> assertThat(movie.rating(), equalTo(EventRating.DEFAULT)))
         .verifyComplete();
     }
 }

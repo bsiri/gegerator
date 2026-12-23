@@ -1,36 +1,54 @@
 package org.bsiri.gegerator.planner;
 
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
 import org.bsiri.gegerator.domain.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-@Getter
-@Setter(AccessLevel.PACKAGE)
-@AllArgsConstructor
+/**
+ * Note: a plain class rather than a record, so that equality remains the identity
+ * (RankedPathGraphPlanner uses the events as map keys) and the getters keep their names.
+ */
 public class PlannerEvent implements TimeAndSpaceLocation {
-    private PlannableEvent representedEvent;
-    private String name;
-    private long score;
+    private final PlannableEvent representedEvent;
+    private final String name;
+    private final long score;
 
     /**
      * Movie Id (may be null if it represents an OtherActivity)
      */
-    private Long movie;
+    private final Long movie;
 
     /**
      * Theater (may be null if represents an OtherActivity)
      */
-    private Theater theater;
+    private final Theater theater;
 
-    private DayOfWeek day;
-    private LocalTime startTime;
-    private LocalTime endTime;
+    private final DayOfWeek day;
+    private final LocalTime startTime;
+    private final LocalTime endTime;
+
+    public PlannerEvent(PlannableEvent representedEvent, String name, long score, Long movie,
+                        Theater theater, DayOfWeek day, LocalTime startTime, LocalTime endTime) {
+        this.representedEvent = representedEvent;
+        this.name = name;
+        this.score = score;
+        this.movie = movie;
+        this.theater = theater;
+        this.day = day;
+        this.startTime = startTime;
+        this.endTime = endTime;
+    }
+
+    public PlannableEvent getRepresentedEvent(){ return representedEvent; }
+    public String getName(){ return name; }
+    public long getScore(){ return score; }
+    public Long getMovie(){ return movie; }
+    public Theater getTheater(){ return theater; }
+    public DayOfWeek getDay(){ return day; }
+    public LocalTime getStartTime(){ return startTime; }
+    public LocalTime getEndTime(){ return endTime; }
 
     @Override
     public String toString(){
@@ -41,17 +59,17 @@ public class PlannerEvent implements TimeAndSpaceLocation {
         return new PlannerEvent(
                 session,
                 String.format("%s - %s - %s - %s",
-                        session.getDay(),
-                        session.getStartTime(),
-                        session.getTheater(),
-                        movie.getTitle()
+                        session.day(),
+                        session.startTime(),
+                        session.theater(),
+                        movie.title()
                 ),
                 score,
-                movie.getId(),
-                session.getTheater(),
-                session.getDay(),
-                session.getStartTime(),
-                session.getStartTime().plus(movie.getDuration())
+                movie.id(),
+                session.theater(),
+                session.day(),
+                session.startTime(),
+                session.startTime().plus(movie.duration())
         );
     }
 
@@ -59,9 +77,9 @@ public class PlannerEvent implements TimeAndSpaceLocation {
         return new PlannerEvent(
                 activity,
                 String.format("%s - %s - %s",
-                        activity.getDay(),
-                        activity.getStartTime(),
-                        activity.getDescription()
+                        activity.day(),
+                        activity.startTime(),
+                        activity.description()
                 ),
                 score,
                 /*
@@ -73,11 +91,11 @@ public class PlannerEvent implements TimeAndSpaceLocation {
                     - no conflict with other activities (per definition of an OtherActivity id)
                   Still this is semantically sloppy.
                 */
-                - activity.getId(),
+                - activity.id(),
                 null,
-                activity.getDay(),
-                activity.getStartTime(),
-                activity.getEndTime()
+                activity.day(),
+                activity.startTime(),
+                activity.endTime()
         );
     }
 

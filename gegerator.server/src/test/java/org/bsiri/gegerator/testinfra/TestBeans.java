@@ -38,19 +38,19 @@ public class TestBeans {
     // ********** sessions **********
 
     public static MovieSession thursdayDecapitron() {
-        return MovieSession.of(1L, decapitron().getId(), Theater.ESPACE_LAC, DayOfWeek.THURSDAY, parse("10:00:00"), EventRating.NEVER);
+        return MovieSession.of(1L, decapitron().id(), Theater.ESPACE_LAC, DayOfWeek.THURSDAY, parse("10:00:00"), EventRating.NEVER);
     }
 
     public static MovieSession saturdayDecapitron() {
-        return MovieSession.of(2L, decapitron().getId(), Theater.MCL, DayOfWeek.SATURDAY, parse("17:25:00"), EventRating.DEFAULT);
+        return MovieSession.of(2L, decapitron().id(), Theater.MCL, DayOfWeek.SATURDAY, parse("17:25:00"), EventRating.DEFAULT);
     }
 
     public static MovieSession sundayHalloween() {
-        return MovieSession.of(3L, halloween().getId(), Theater.CASINO, DayOfWeek.SUNDAY, parse("11:15:00"), EventRating.DEFAULT);
+        return MovieSession.of(3L, halloween().id(), Theater.CASINO, DayOfWeek.SUNDAY, parse("11:15:00"), EventRating.DEFAULT);
     }
 
     public static MovieSession fridayTremors() {
-        return MovieSession.of(4L, tremors().getId(), Theater.PARADISO, DayOfWeek.FRIDAY, parse("13:30:00"), EventRating.MANDATORY);
+        return MovieSession.of(4L, tremors().id(), Theater.PARADISO, DayOfWeek.FRIDAY, parse("13:30:00"), EventRating.MANDATORY);
     }
 
     // ********** activities *********

@@ -48,7 +48,7 @@ public class OtherActivityServiceImpl implements OtherActivityService {
                          However, if the app throws a TimeParadoxException that makes no sense,
                          remember that the exception handling here is, say, "optimistic".
                         */
-                        ex -> new TimeParadoxException(activity.getStartTime(), activity.getEndTime())
+                        ex -> new TimeParadoxException(activity.startTime(), activity.endTime())
                 );
     }
 

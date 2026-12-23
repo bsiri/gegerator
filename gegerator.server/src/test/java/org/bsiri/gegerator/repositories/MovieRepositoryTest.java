@@ -25,7 +25,7 @@ public class MovieRepositoryTest  extends AbstractRepositoryTest {
     public void shouldFindByTitle(){
         repo.findByTitle("Discopath").as(StepVerifier::create)
                 .assertNext(movie -> {
-                    assertEquals(new Movie("Discopath", Duration.parse("PT1H26M"), MovieRating.DEFAULT), movie);
+                    assertEquals(Movie.of(1L, "Discopath", Duration.parse("PT1H26M"), MovieRating.DEFAULT), movie);
                 })
                 .verifyComplete();
     }
@@ -64,7 +64,7 @@ public class MovieRepositoryTest  extends AbstractRepositoryTest {
         repo.findByTitle(title)
             .as(StepVerifier::create)
             .assertNext(m -> {
-                Assertions.assertEquals(title, m.getTitle());
+                Assertions.assertEquals(title, m.title());
             })
             .verifyComplete();
 

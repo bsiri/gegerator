@@ -1,29 +1,26 @@
 package org.bsiri.gegerator.config;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import lombok.Data;
-import lombok.NonNull;
 import org.bsiri.gegerator.domain.Movie;
 import org.bsiri.gegerator.domain.MovieSession;
 import org.bsiri.gegerator.domain.OtherActivity;
 
 import java.util.Collection;
+import java.util.Objects;
 
 /**
  * AppState is not a Business domain class, it's rather used as big
  * container used in data load and dump.
  */
-@Data
-public class AppState {
-
-    private @NonNull WizardConfiguration wizardConfiguration;
-
-    @JsonDeserialize(contentAs = Movie.class)
-    private @NonNull Collection<Movie> movies;
-
-    @JsonDeserialize(contentAs = MovieSession.class)
-    private @NonNull Collection<MovieSession> sessions;
-
-    @JsonDeserialize(contentAs = OtherActivity.class)
-    private  @NonNull Collection<OtherActivity> activities;
+public record AppState(
+    WizardConfiguration wizardConfiguration,
+    Collection<Movie> movies,
+    Collection<MovieSession> sessions,
+    Collection<OtherActivity> activities
+) {
+    public AppState {
+        Objects.requireNonNull(wizardConfiguration, "wizardConfiguration");
+        Objects.requireNonNull(movies, "movies");
+        Objects.requireNonNull(sessions, "sessions");
+        Objects.requireNonNull(activities, "activities");
+    }
 }

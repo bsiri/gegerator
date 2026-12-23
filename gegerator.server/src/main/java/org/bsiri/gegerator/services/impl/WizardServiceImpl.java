@@ -83,11 +83,11 @@ public class WizardServiceImpl implements WizardService {
                 List<MovieSession> sessions,
                 List<OtherActivity> activities){
 
-        Map<Long, Movie> moviesById = movies.stream().collect(Collectors.toMap(Movie::getId, Function.identity()));
+        Map<Long, Movie> moviesById = movies.stream().collect(Collectors.toMap(Movie::id, Function.identity()));
 
         List<PlannerEvent> events = sessions
                 .stream()
-                .map(session -> createPlannerEvent(wizconf, session, moviesById.get(session.getMovieId())))
+                .map(session -> createPlannerEvent(wizconf, session, moviesById.get(session.movieId())))
                 .collect(Collectors.toList());
 
         // also add the OtherActivities to the list of events.
@@ -108,15 +108,15 @@ public class WizardServiceImpl implements WizardService {
 
     PlannerEvent createPlannerEvent(WizardConfiguration ignored, OtherActivity activity){
         // Unlike of the MovieSessions, OtherActivities scores do not depend on the wizzard configuration
-        int finalScore = scoring.getScore(activity.getRating());
+        int finalScore = scoring.getScore(activity.rating());
         return PlannerEvent.of(activity, finalScore);
     }
 
     int calculateSessionScore(WizardConfiguration wizconf, MovieSession session, Movie movie) {
         // Take that Demeter !
-        int tScore = scoring.getScore(wizconf.getTheaterRating(session.getTheater()));
-        int sScore = scoring.getScore(session.getRating());
-        int mScore = scoring.getScore(movie.getRating());
+        int tScore = scoring.getScore(wizconf.getTheaterRating(session.theater()));
+        int sScore = scoring.getScore(session.rating());
+        int mScore = scoring.getScore(movie.rating());
         float bias = wizconf.getMovieVsTheaterBias();
 
         int finalscore = (int)(((1.0-bias) * mScore) + (bias * tScore) + sScore);

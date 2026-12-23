@@ -1,6 +1,5 @@
 package org.bsiri.gegerator.planner;
 
-import lombok.Value;
 import org.bsiri.gegerator.domain.Movie;
 import org.bsiri.gegerator.domain.MovieRating;
 import org.bsiri.gegerator.domain.Theater;
@@ -57,16 +56,16 @@ public class PlannerEventHelper {
             Long movieId,
             String tasSpec
     ){
-        TimeAndSpaceLocation tas = parseTimeAndSpaceLocationSpec(tasSpec);
+        TimeAndSpaceSpec tas = parseTimeAndSpaceLocationSpec(tasSpec);
         return new PlannerEvent(
                 null,
                 name,
                 score,
                 movieId,
-                tas.getTheater(),
-                tas.getDay(),
-                tas.getStartTime(),
-                tas.getEndTime()
+                tas.theater(),
+                tas.day(),
+                tas.startTime(),
+                tas.endTime()
         );
     }
 
@@ -76,12 +75,12 @@ public class PlannerEventHelper {
      * @param sessionSpec
      * @return
      */
-    static private TimeAndSpaceLocation parseTimeAndSpaceLocationSpec(String sessionSpec){
+    static private TimeAndSpaceSpec parseTimeAndSpaceLocationSpec(String sessionSpec){
         String[] expr = sessionSpec.split("\\|");
 
         Theater theater = expr[0].trim().equals("") ? null : Theater.valueOf(expr[0].trim());
 
-        return new SimpleTimeAndSpaceLocation(
+        return new TimeAndSpaceSpec(
                 theater,
                 DayOfWeek.valueOf(expr[1].trim()),
                 time(expr[2].trim()),
@@ -115,13 +114,7 @@ public class PlannerEventHelper {
         return Duration.ofMinutes(minutes);
     }
 
-    @Value
-    private static final class SimpleTimeAndSpaceLocation implements TimeAndSpaceLocation{
-        Theater theater;
-        DayOfWeek day;
-        LocalTime startTime;
-        LocalTime endTime;
-    }
+    private record TimeAndSpaceSpec(Theater theater, DayOfWeek day, LocalTime startTime, LocalTime endTime) {}
 
     /**
      * Generates a random grid of the given size with the following score probabilities:
