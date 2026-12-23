@@ -1,5 +1,5 @@
 # TODO: configure tini to have a sigkill handler
-FROM gcr.io/distroless/java17-debian12
+FROM gcr.io/distroless/java25-debian13
 ARG BUILD_VERSION
 ENV VERSION=$BUILD_VERSION
 COPY target/gegerator.server-${VERSION}.jar /opt/gegerator.jar

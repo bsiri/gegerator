@@ -83,7 +83,7 @@ questions.
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.14.1</version>
                 <configuration>
-                    <release>17</release>
+                    <release>25</release>
                     <!-- since JDK 23, annotation processors must be explicitly declared -->
                     <annotationProcessorPaths>
                         <path>

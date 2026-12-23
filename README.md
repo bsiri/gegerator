@@ -22,8 +22,8 @@ If you also use `--spring.profile.actives=dev`, the H2 console will be exposed a
 `http://localhost:8082`. Obviously do not use that in production !
 
 ### Tooling version ?
-Java 17 recommended, should run on Java 8
-Maven 3.8.6
+Java 25 (required, both to build and to run)
+Maven 3.8 or later. You can also use the wrapper `./mvnw`, which downloads Maven 3.10.3
 Node server (for development): v24.24.0
 Npm version: 11.21.3 (npm 10 would silently ignore the cooldown set in gegerator-client/.npmrc)
 Browser : ES2022

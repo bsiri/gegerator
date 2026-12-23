@@ -17,9 +17,11 @@
     <properties>
         <revision>1.1.2-SNAPSHOT</revision>
         <minmaven.version>3.8</minmaven.version>
-        <maven.compiler.release>17</maven.compiler.release>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <!-- since JDK 23, annotation processors (here, Lombok) no longer run unless told so -->
+        <maven.compiler.proc>full</maven.compiler.proc>
         <flattenplugin.version>1.7.3</flattenplugin.version>
         <enforcerplugin.version>3.6.2</enforcerplugin.version>
         <jarplugin.version>3.5.0</jarplugin.version>

@@ -11,9 +11,6 @@ Then, from this directory:
 
     mvn clean package
 
-Note: if you build with a JDK 23 or later, add `-Dmaven.compiler.proc=full`
-when installing `gegerator.domain` (otherwise Lombok is not run).
-
 # Run
 
 From this directory (the grids of the directory `/samples` are looked
