@@ -31,7 +31,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSliderModule } from '@angular/material/slider';
 import { AppComponent } from './app/app.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 if (environment.production) {
   enableProdMode();
@@ -72,7 +72,7 @@ bootstrapApplication(AppComponent, {
             MatMenuModule, 
             MatSliderModule
         ),
-        provideHttpClient(withInterceptorsFromDi()), 
+        provideHttpClient(withXhr(), withInterceptorsFromDi()), 
         httpInterceptorProviders
     ]
 })

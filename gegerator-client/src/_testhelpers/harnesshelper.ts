@@ -8,7 +8,7 @@ import { MatAutocompleteHarness } from "@angular/material/autocomplete/testing"
 import { MatSliderHarness, MatSliderThumbHarness } from "@angular/material/slider/testing"
 import { By } from "@angular/platform-browser"
 import { MatRadioGroupHarness } from "@angular/material/radio/testing"
-import { DebugElement } from "node_modules/@angular/core/types/_discovery-chunk"
+import { DebugElement } from "@angular/core"
 import { MatMenuHarness, MatMenuItemHarness } from "@angular/material/menu/testing"
 
 /**
