@@ -91,7 +91,6 @@ export class TurboSessionDialog {
 
     this.created.next(session);
     this.inputControl.reset('');
-    console.log('submitted')
   }
 
   close(): void {
