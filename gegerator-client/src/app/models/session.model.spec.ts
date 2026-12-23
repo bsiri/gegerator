@@ -6,7 +6,6 @@ import { Theaters, Days } from './referential.data'
 import { Movie, MovieRatings } from './movie.model'
 import { Times } from './time.utils'
 import { Time } from './time.model'
-import { someMovie } from 'src/_testhelpers/factories'
 
 // Test suite for MovieSession
 describe('MovieSession (model)', () => {

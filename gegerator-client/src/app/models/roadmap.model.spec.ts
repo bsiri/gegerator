@@ -1,6 +1,5 @@
 import { describe, it, beforeEach, expect } from 'vitest'
 import { FestivalRoadmap, RoadmapAuthor } from './roadmap.model'
-import { Movie } from './movie.model'
 import { PlannedMovieSession } from './session.model'
 import { OtherActivity } from './activity.model'
 import * as factories from 'src/_testhelpers/factories'

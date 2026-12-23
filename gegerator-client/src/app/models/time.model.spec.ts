@@ -194,14 +194,3 @@ describe('TimeInterval', () => {
     expect(interval.toString()).toBe('09h05 - 10h30')
   })
 })
-
-// Sample test data / fixtures (to be used by tests above)
-const SAMPLE = {
-  t000: new Time(0,0),
-  t090: new Time(0,90),
-  t930: new Time(9,30),
-  t905: new Time(9,5),
-  t1030: new Time(10,30),
-  dur01_20: { hours: 1, minutes: 20 } as Duration,
-  dur00_00: { hours: 0, minutes: 0 } as Duration,
-}

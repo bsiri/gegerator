@@ -1,5 +1,5 @@
 import { describe, it, beforeEach, expect } from 'vitest'
-import { Movie, MovieJSON, MovieRating, MovieRatings } from './movie.model'
+import { Movie, MovieJSON, MovieRatings } from './movie.model'
 import { someMovie } from 'src/_testhelpers/factories'
 import { Durations } from './time.utils'
 

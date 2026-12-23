@@ -19,7 +19,7 @@ export class ContextMenuDirective implements AfterViewInit{
     const myDims = this.thiselt.nativeElement.getBoundingClientRect()
     const anchorDims= this.recipient.location
 
-    let ntop=0, nleft = 0
+    let ntop: number, nleft: number
     // if the menu fits in the window, position it to the right of 
     // the anchor, or to the left if it overflows on y axis
     if (anchorDims.right + myDims.width < window.innerWidth){

@@ -1,7 +1,6 @@
 import { describe, it, beforeEach, expect } from 'vitest'
 import { TimePipe } from './time.pipe'
 import { Time } from 'src/app/models/time.model'
-import { Times } from 'src/app/models/time.utils'
 
 describe('TimePipe', () => {
   beforeEach(() => {

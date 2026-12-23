@@ -252,11 +252,3 @@ describe('Times namespace', () => {
     expect(Times.toString(null as any)).toBe('')
   })
 })
-
-// Sample fixtures
-const SAMPLE = {
-  t0905: new Time(9,5),
-  t1030: new Time(10,30),
-  dur0105: { hours: 1, minutes: 5 } as Duration,
-  dur0000: { hours: 0, minutes: 0 } as Duration,
-}

@@ -1,5 +1,5 @@
 import { describe, it, beforeEach, expect } from 'vitest'
-import { Theaters, Theater, Days, Day } from './referential.data'
+import { Theaters, Days } from './referential.data'
 
 describe('Theaters', () => {
   beforeEach(() => {

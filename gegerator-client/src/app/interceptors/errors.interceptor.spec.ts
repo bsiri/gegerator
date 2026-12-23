@@ -152,10 +152,4 @@ describe('ErrorsInterceptor', () => {
     expect(complete).toBe(true)
     expect(dialogMock.open).toHaveBeenCalledTimes(0)
   })
-
-
-  // Test data / mocks
-  const makeHttpErrorResponse = (status: number, error: any, message = 'error') => {
-    return new HttpErrorResponse({ status, error, statusText: message })
-  }
 })

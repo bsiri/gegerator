@@ -1,5 +1,5 @@
 import { describe, it, beforeEach, expect } from 'vitest'
-import { defaultActivity, someActivity } from 'src/_testhelpers/factories'
+import { defaultActivity } from 'src/_testhelpers/factories'
 import { OtherActivity, OtherActivityJSON } from './activity.model'
 
 describe('OtherActivity', () => {

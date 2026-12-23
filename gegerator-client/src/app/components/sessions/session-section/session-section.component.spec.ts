@@ -1,6 +1,6 @@
 import { describe, it, beforeEach, expect, vi } from 'vitest'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { DebugElement, NO_ERRORS_SCHEMA, signal } from '@angular/core'
+import { NO_ERRORS_SCHEMA, signal } from '@angular/core'
 import { HarnessLoader } from '@angular/cdk/testing'
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed'
 import { harnessHelper } from 'src/_testhelpers/harnesshelper'
@@ -365,8 +365,6 @@ describe('SessionSectionComponent — UI', () => {
         // helper function
         const getPrimaryHeader = (day: Day) => fixture.debugElement.query(By.css(`.testid-sc-header-${day.key}-primary`))
         const getSecondHeaderColumn = (day: Day, suffix: string) => fixture.debugElement.query(By.css(`.testid-sc-header-${day.key}-${suffix}`))
-        const findButton = (elt: DebugElement, testid_suffix: string) => elt.query(By.css('button.testid-'+testid_suffix))
-        // const findButton = (elt: DebugElement) => elt.nativeElement.querySelector('button')
         // main loop
         for (const day of Days.enumerate()){
             

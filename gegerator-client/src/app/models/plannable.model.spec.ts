@@ -1,7 +1,5 @@
 import { describe, it, beforeEach, expect } from 'vitest'
-import { EventRating, EventRatings, PlannableEvent } from './plannable.model'
-import { Days } from './referential.data'
-import { Time } from './time.model'
+import { EventRating, EventRatings } from './plannable.model'
 
 describe('EventRating / EventRatings', () => {
   beforeEach(() => {

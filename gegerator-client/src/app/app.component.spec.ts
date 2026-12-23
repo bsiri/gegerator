@@ -4,11 +4,10 @@ import { HarnessLoader } from '@angular/cdk/testing'
 import { MatMenuHarness } from '@angular/material/menu/testing'
 import { MatSidenavHarness } from '@angular/material/sidenav/testing'
 import { MatDialog } from '@angular/material/dialog'
-import { provideMockStore } from '@ngrx/store/testing'
-import { NO_ERRORS_SCHEMA, signal, Signal, WritableSignal } from '@angular/core'
+import { NO_ERRORS_SCHEMA, signal, WritableSignal } from '@angular/core'
 import { describe, it, beforeEach, expect, vi } from 'vitest'
 import { harnessHelper } from 'src/_testhelpers/harnesshelper'
-import { MemoizedSelector, Store } from '@ngrx/store'
+import { Store } from '@ngrx/store'
 import { RoadmapStore } from './ngrx/stores/roadmap.store'
 import { RoadmapService } from './services/roadmap.service'
 import * as factories from 'src/_testhelpers/factories'
@@ -18,8 +17,7 @@ import { Time } from 'src/app/models/time.model'
 
 import { AppComponent } from './app.component'
 import { Mode } from './ngrx/appstate-models/mode.model'
-import { TheaterRating, TheaterRatings, WizardConfiguration } from './ngrx/appstate-models/wizardconfiguration.model'
-import { Movie } from './models/movie.model'
+import { TheaterRatings, WizardConfiguration } from './ngrx/appstate-models/wizardconfiguration.model'
 import { ConfigDialog } from './components/configuration/configdialog/configdialog.component'
 import { UploadDialog } from './components/appstate/uploaddialog/uploaddialog.component'
 import { AppStateActions } from './ngrx/actions/appstate.actions'
@@ -183,12 +181,10 @@ describe('AppComponent — UI tests (harnesses)', () => {
       2. change mocked signal to WIZARD, re-open menu and assert text changes
     */
     await fixture.whenStable()
-    const helper = harnessHelper(loader)
 
     const menu = await loader.getHarness(MatMenuHarness.with({ triggerText: 'Mode' }))
 
     await menu.open()
-    // const toggleBtn = await helper.menuitem('app-toggle-mode')
     const toggleBtn = (await menu.getItems())[0]
 
     // initial state: WIZARD -> label should be 'Désactiver l'assistant'
@@ -225,7 +221,7 @@ describe('AppComponent — UI tests (harnesses)', () => {
     const menu = await loader.getHarness(MatMenuHarness.with({ triggerText: 'Mode' }))
     await menu.open()
 
-    let cfgBtn = (await menu.getItems())[1]
+    const cfgBtn = (await menu.getItems())[1]
 
     // click it
     await cfgBtn.click()

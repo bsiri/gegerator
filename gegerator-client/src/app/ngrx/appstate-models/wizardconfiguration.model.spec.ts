@@ -1,5 +1,5 @@
 import { describe, it, beforeEach, expect } from 'vitest';
-import { WizardConfiguration, WizardConfigurationJSON, TheaterRatings, TheaterRating } from './wizardconfiguration.model';
+import { WizardConfiguration, WizardConfigurationJSON, TheaterRatings } from './wizardconfiguration.model';
 
 
 describe('WizardConfiguration model', () => {

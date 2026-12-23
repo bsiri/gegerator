@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, Signal, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Signal, effect, inject, signal } from '@angular/core';
 import { UntypedFormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef, MatDialogTitle, MatDialogContent, MatDialogActions } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
@@ -92,7 +92,6 @@ export class TurboSessionDialog {
     this.created.next(session);
     this.inputControl.reset('');
     console.log('submitted')
-    console.log(arguments)
   }
 
   close(): void {
@@ -292,8 +291,8 @@ export class TurboSessionDialog {
       return null;
     }
 
-    let hours: number | null = null;
-    let minutes: number | null = null;
+    let hours: number;
+    let minutes: number;
 
     /*
       Case: use the 'h' notation.
@@ -412,8 +411,8 @@ export class TurboSessionDialog {
    * @param tokenMatches 
    * @returns 
    */
-  private matchedFieldnames(tokenMatches: TokenMatchCandidates): Array<FieldName | null> {
-    let candidateFields: FieldName[] = [];    
+  private matchedFieldnames(tokenMatches: TokenMatchCandidates): (FieldName | null)[] {
+    let candidateFields: FieldName[];
     const uniqueFields = FIELD_NAMES.filter(field => tokenMatches[field].length === 1);
     if (uniqueFields.length > 0) {
       // exact matches
@@ -567,22 +566,26 @@ class CandidatesAccumulator {
   
   addToField(field: FieldName, candidates: unknown[]): void {
     switch (field) {
-      case 'movie':
+      case 'movie': {
         const movieCandidates = candidates as Movie[];
         movieCandidates.forEach(movie => this.movie.set(String(movie.id), movie));
         break;
-      case 'theater':
+      }
+      case 'theater': {
         const theaterCandidates = candidates as Theater[];
         theaterCandidates.forEach(theater => this.theater.set(theater.key, theater));
         break;
-      case 'day':
+      }
+      case 'day': {
         const dayCandidates = candidates as Day[];
         dayCandidates.forEach(day => this.day.set(day.key, day));
         break;
-      case 'time':
+      }
+      case 'time': {
         const timeCandidates = candidates as Time[];
         timeCandidates.forEach(time => this.time.set(Times.toString(time), time));
         break;
+      }
     }
   }
 
