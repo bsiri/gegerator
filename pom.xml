@@ -20,10 +20,10 @@
         <maven.compiler.release>25</maven.compiler.release>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
-        <flattenplugin.version>1.7.3</flattenplugin.version>
-        <enforcerplugin.version>3.6.2</enforcerplugin.version>
-        <jarplugin.version>3.5.0</jarplugin.version>
-        <frontendplugin.version>2.0.0</frontendplugin.version>
+        <flattenplugin.version>1.10.1</flattenplugin.version>
+        <enforcerplugin.version>3.7.0</enforcerplugin.version>
+        <jarplugin.version>3.5.1</jarplugin.version>
+        <frontendplugin.version>2.0.2</frontendplugin.version>
     </properties>
 
     <modules>
