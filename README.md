@@ -5,6 +5,7 @@ A tool for planning as many events as possible at the Gerardmer movies festival.
 - [MANUAL.md](MANUAL.md): what it does and how to use it
 - [PLANNER.md](PLANNER.md): how the Wizard finds the best roadmap
 - [ReleaseNotes.md](ReleaseNotes.md): what's new
+- [RELEASE.md](RELEASE.md): how to publish a new version
 
 # Quick start
 
@@ -89,6 +90,8 @@ from scratch. Load them with the button with the Up/Down arrows ("Charger").
 The Wednesday was added to the festival in 2026, so only `gege_2026.json` has sessions on that day.
 
 # Create a distribution
+
+This builds the app for yourself. To publish a new version, see [RELEASE.md](RELEASE.md).
 
 ### Executable jar
 
