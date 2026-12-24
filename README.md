@@ -1,120 +1,106 @@
-Readme
----------
-Gegerator, a tool for planning as much events as possible at the Gerardmer movies festival.
+# Gegerator
 
-Latest is 1.1.1.RELEASE. Assuming you have Java and Maven ready (see below), you 
-can quickly set you up with:
+A tool for planning as many events as possible at the Gerardmer movies festival.
+
+- [MANUAL.md](MANUAL.md): what it does and how to use it
+- [PLANNER.md](PLANNER.md): how the Wizard finds the best roadmap
+- [ReleaseNotes.md](ReleaseNotes.md): what's new
+
+# Quick start
+
+The latest version is 1.2.0.RELEASE. The app will be served at `http://localhost:8080`.
+
+### With Docker
+
 ```bash
-git checkout 1.1.1.RELEASE
-mvn clean install
-java -jar gegerator.server/target/gegerator.server-1.1.1.RELEASE.jar
+docker run --rm --name gegerator -p 8080:8080 bsiri/gegerator:1.2.0.RELEASE
 ```
 
-The app will be served at `http://localhost:8080`
+### From the sources
 
-You can also build and run as a docker image, see "Create a distribution". The image 
-can be run as :
+You need Java 25 (Maven is downloaded by the wrapper `./mvnw`, Node and npm by the build):
+
 ```bash
-docker run --rm --name gegerator -p 8080:8080 bsiri/gegerator:1.1.1.RELEASE
+git checkout v1.2.0.RELEASE
+./mvnw clean install
+java -jar gegerator.server/target/gegerator.server-1.2.0.RELEASE.jar
 ```
 
-If you also use `--spring.profile.actives=dev`, the H2 console will be exposed at 
-`http://localhost:8082`. Obviously do not use that in production !
+### Good to know
 
-### Tooling version ?
-Java 25 (required, both to build and to run)
-Maven 3.8 or later. You can also use the wrapper `./mvnw`, which downloads Maven 3.10.3
-Node server (for development): v24.24.0
-Npm version: 11.21.3 (npm 10 would silently ignore the cooldown set in gegerator-client/.npmrc)
-Browser : ES2022
-
-### Known bugs
-* When refreshing the page, if the Wizard was enabled, you will need to 
-  re-enable it again
+* **Your data only live in memory**: they are gone when the app stops. Save them to a file with the button with the 
+  Up/Down arrows ("Sauver"), and load them back with the same button ("Charger").
+* When refreshing the page, if the Wizard was enabled, you will need to re-enable it.
+* You need a reasonably recent browser (ES2022).
 
 # Development
 
-These instruction apply for development, where a fully standalone server is not required and 
-the various parts can be run separately.
+### Tooling
+
+* Java 25, both to build and to run
+* Maven 3.8 or later, or the wrapper `./mvnw`
+* Node v24.24.0 and npm 11.21.3, only if you want to run the npm commands yourself. Avoid npm 10: it would silently 
+  ignore the cooldown set in `gegerator-client/.npmrc`.
 
 ### Modules
-* gegerator: 
-      the umbrella project that manage the other modules
 
-* gegerator.domain: 
-      contains the domain objects + the wizard auto planner.
-
-* gegerator.server:
-      contains the backend (web + services), is also the main module.
-      It depends on gegerator.domain and gegerator-client.
-      The jar it produces is an executable jar that embeds everything.
-
-* gegerator-client:
-      contains the Angular front end, packaged as a jar as well.
-
-* gegerator-jmh:
-      a JMH project for benchmarking the various planners and other tests, 
-      it is not part of the final application.
+* `gegerator`: the umbrella project that manages the other modules.
+* `gegerator.domain`: the domain objects, and the planners used by the Wizard.
+* `gegerator.server`: the backend (web + services), and the main module. It depends on `gegerator.domain` and 
+  `gegerator-client`, and produces an executable jar that embeds everything.
+* `gegerator-client`: the Angular front end, packaged as a jar as well. See its [MAINTAIN.md](gegerator-client/MAINTAIN.md).
+* `gegerator-jmh`: benchmarks of the planners. It is not part of the application, nor of the main build. 
+  See its [Notes.md](gegerator-jmh/Notes.md).
 
 ### Useful commands
 
-`mvn clean install`: 
-  that Maven command will build any module it is executed in: delete old build, 
-  compiles, run tests, and produce a jar (except for the umbrella Maven project).
+With Maven, from the root or from a module:
 
-`mvn test`: 
-  runs the test of the module, although only gegerator.domain and 
-  gegerator.server actually have tests.
+* `mvn clean install`: deletes the old build, compiles, runs the backend tests, and produces the jars.
+* `mvn test`: runs the backend tests only (`gegerator.domain` and `gegerator.server`).
 
-`npm run build`:
-  only useful in gegerator-client, it is a direct call to npm if you want 
-  to bypass Maven.
+With npm, from `gegerator-client`:
 
-`npm run clean:dist`:
-  only useful in gegerator-client, will delete the '/dist' directory
-  (the output directory npm run build).
+* `npm run test:once`: runs the front end tests. **The Maven build does not run them.**
+* `npm run lint`: checks the code style.
+* `npm run build`: builds the front end, if you want to bypass Maven.
+* `npm run clean:dist`: deletes the output of the build (the directory `dist`).
 
+### Start the backend
 
-### How do I start the backend server ?
+Run the class `org.bsiri.gegerator.Gegerator` of `gegerator.server` from your IDE, or the jar as in the quick start.
 
-* If your IDE already have a working run configuration, use that.
-* If not you can create one to run the class org.bsiri.gegerator.Gegerator in the module gegerator.server.
-* Else, from within gegerator.server : `java -jar target/gegerator.server-<VERSION>.jar`
+With the option `--spring.profiles.active=dev`, the H2 console is also exposed at `http://localhost:8082` (url: 
+`jdbc:h2:mem:gegerator`, user: `sa`, no password). Obviously do not use that in production !
 
-Note that gegerator.server embeds gegerator-client and serve it at 'http://localhost:8080'. However
-it will be a much better development experience to access it using 'http://localhost:4200', 
-see Webpack right below.
+### Start the front end
 
-### How do I start Webpack ?
+With the backend running, from `gegerator-client`: `npm run startproxy`. This starts the Angular development server
+at `http://localhost:4200`, which reloads the app when you change the code and forwards the API calls to the backend.
 
-From within gegerator-client, run : `npm run startproxy`
-This will run the Webpack (Angular proxy). It will be served at 'http://localhost:4200'.
-
-Note that Webpack will hot-reload the changes in the code of the front-end, which is what you
-want when developping the front-end app.
-
-Note: If you access the application on port '8080', ie at url 'http://localhost:8080', you will not see the 
-code served by Webpack (in dev mode), but that of the final frontend app (compiled, built and served statically from 
-within the server jar) instead. Thus your code changes will not be reflected until gegerator.server is rebuilt.
+The backend also serves the front end at `http://localhost:8080`, but that is the version embedded when the jar was built: 
+your changes will not show there until the next Maven build.
 
 ### Datasets
 
-The files in directory 'samples/' contain a few pre-populated grids with movies, events, ratings etc
-so you don't start from scratch everytime. You can upload it using the button with the Up/Down arrows icons. 
+The directory `samples` contains the grids of some past festivals (movies, sessions, ratings etc), so you don't have to start 
+from scratch. Load them with the button with the Up/Down arrows ("Charger").
 
-Note: at the moment the samples are all for Gerardmer pre-2026 format; ie no sample is planning anything for Wednesday,
-which is the new extra-day added to the festival since 2026. You will have to populate that day yourself.
+The Wednesday was added to the festival in 2026, so only `gege_2026.json` has sessions on that day.
 
 # Create a distribution
 
 ### Executable jar
-Just run `mvn clean install` from the umbrella project, and go pick the main jar 
-in gegerator.server/target
+
+Run `./mvnw clean install` from the root, then pick the jar `gegerator.server/target/gegerator.server-<version>.jar`.
 
 ### Docker image
-First it requires the maven build so that gegerator.server jar exists. Then:
+
+Build the executable jar first, then:
+
 ```bash
 cd gegerator.server
 docker build . --build-arg="BUILD_VERSION=<version>" -t bsiri/gegerator:<version>
 ```
-You can find the version in the parent pom, or in the name of the jars.
+
+The version is the property `revision` of the parent pom, and is also in the name of the jars.

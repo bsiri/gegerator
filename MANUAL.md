@@ -21,7 +21,14 @@ The second phase is the rating phase, where Users discuss among themselves and a
 
 In a third phase they build their Roadmap. It can be done in two ways: manual or wizard mode, see below.
 
-In a fourth phase, the Users export the Roadmap. Done !
+In a fourth phase, the Users export the result with the button "Exporter":
+- the Roadmap: all the Events, in chronological order.
+- the booking plan ("plan de réservation"): the Sessions in the order in which they should be booked when the booking portal opens, the most disputed first (Saturday first, then by Theater).
+
+Done !
+
+## Creating Sessions quickly
+There are many Sessions to create, so the button "Turbo session" of each day lets you type one in a single text field, for instance "casino vendredi 935 alien". The words can come in any order, and the dialog shows what it understood before you validate with Enter.
 
 ## Manual mode
 The Users manually pin an Event (ie, Session or OtherActivity) as their final choice by assigning them a rating "Mandatory". In manual mode, only Mandatory-rated Events will be included in the FestivalRoadmap.
@@ -46,7 +53,7 @@ Movie and Session ratings visually affects how Events are rendered in the interf
 
 In Manual mode, the rendering depends on the Movie Rating and Event Rating. Content color depend on the Movie Rating and boder color on the Event Rating.
 
-In Wizard mode, the rendering depends on whether a particular event has been selected by the algorithm or not. Sessions selected for a particular Movie are prominently highlighted, and all other Sessions for the same movies are disabled. Other Events (Sessions or OtherActivities) are not affected and use the Manual mode rendering.
+In Wizard mode, the rendering depends on whether a particular event has been selected by the algorithm or not. Sessions selected for a particular Movie are prominently highlighted, and all other Sessions for the same movies are disabled, with a link ("planifié ailleurs") to the selected one. Other Events (Sessions or OtherActivities) are not affected and use the Manual mode rendering.
 
 # Implementation details
 ## About the Wizard algorithm
