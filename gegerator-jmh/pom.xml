@@ -34,7 +34,7 @@ questions.
     <name>gegerator-jmh</name>
 
     <properties>
-        <gegerator.domain.version>1.1.2-SNAPSHOT</gegerator.domain.version>
+        <gegerator.domain.version>1.2.0.RELEASE</gegerator.domain.version>
         <jmh.version>1.37</jmh.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>

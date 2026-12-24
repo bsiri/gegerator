@@ -15,7 +15,7 @@
     <name>gegerator</name>
     <description>Generateur de planning Gerardmer</description>
     <properties>
-        <revision>1.1.2-SNAPSHOT</revision>
+        <revision>1.2.0.RELEASE</revision>
         <minmaven.version>3.8</minmaven.version>
         <maven.compiler.release>25</maven.compiler.release>
         <maven.compiler.source>25</maven.compiler.source>
